@@ -1,5 +1,3 @@
-# Data Transfer Specifications
-
 Note, most or all things on this page will be indexed beginning at zero. This is to make it especially easy to compare to sample data in HxD or other hex editor software.
 
 ### From 3DS to PC:
