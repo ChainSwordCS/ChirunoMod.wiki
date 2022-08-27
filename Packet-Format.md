@@ -1,0 +1,44 @@
+We're working on developing a new packet format. It's similar to HzMod's, but arranged in a more intentional way that should be more extendible and easier to parse. VERY WIP SPEC:
+
+Packet bytes:
+```
+┌───┬───┬───┬───┬───┬───┬──
+│ T │ S │ L │ L │ L │ D │...
+└───┴───┴───┴───┴───┴───┴──
+T: Packet type
+S: Packet sub-type
+L: Length (3 bytes, LE)
+D: Data ($Length bytes)
+```
+
+Packet types:
+```
+0x01: Image
+0x02: Init
+0x03: Disconnect
+0x04: Settings
+0xFF: Debug
+```
+
+Packet sub-types:
+* Image:
+```
+┌───┬───┬───┬───┬───┬───┬───┬───┐
+│ 0 │ 0 │ 0 │ 0 │ P │ I │ S │ J │
+└───┴───┴───┴───┴───┴───┴───┴───┘
+J (JPEG/TGA): 0=TGA, 1=JPEG
+S (Screen): 0=Top, 1=Bottom
+I (Interlacing): 0=Uninterlaced, 1=Interlaced
+P (Interlacing Parity): 0=Even, 1=Odd
+```
+* Settings:
+```
+0x01: Quality
+0x02: CPU Cap
+```
+
+Init/Disconnect packets are always expected to be length 0, but other lengths should not be an error.
+
+Settings packets are currently always expected to be length 1, but other lengths should be accepted, with the first byte as the setting value.
+
+Init and Settings packets are sent from the client to the mod. Image packets are sent from the mod to the client. Disconnect and Debug packets may be send by either program, although debug packets sent to the mod will likely be entirely ignored.
