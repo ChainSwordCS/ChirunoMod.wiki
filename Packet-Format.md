@@ -26,16 +26,17 @@ Packet sub-types:
 ┌───┬───┬───┬───┬───┬───┬───┬───┐
 │ 0 │ 0 │ 0 │ 0 │ P │ I │ S │ J │
 └───┴───┴───┴───┴───┴───┴───┴───┘
-J (JPEG/TGA): 0=TGA, 1=JPEG
+J (JPEG/TGA): 0=JPEG, 1=TGA
 S (Screen): 0=Top, 1=Bottom
 I (Interlacing): 0=Uninterlaced, 1=Interlaced
 P (Interlacing Parity): 0=Even, 1=Odd
 ```
 * Settings:
 ```
-0x01: Quality
+0x01: JPEG Quality
 0x02: CPU Cap
 0x03: Screen (values: (0x01 & top) | (0x02 & bottom)) (essentially, 1 for top, 2 for bottom, 3 for both, and 0 for neither I guess)
+0x04: Image format (values: 0x00 = JPEG, 0x01 = TGA)
 ```
 
 Init/Disconnect packets are always expected to be length 0, but other lengths should not be an error.
