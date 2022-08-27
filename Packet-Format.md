@@ -24,8 +24,9 @@ Packet sub-types:
 * Image:
 ```
 ┌───┬───┬───┬───┬───┬───┬───┬───┐
-│ 0 │ 0 │ 0 │ 0 │ P │ I │ S │ J │
+│ 0 │ P │ I │ S │ J │ F │ F │ F │
 └───┴───┴───┴───┴───┴───┴───┴───┘
+F (Color Format): From HzMod (need to document in more detail)
 J (JPEG/TGA): 0=JPEG, 1=TGA
 S (Screen): 0=Top, 1=Bottom
 I (Interlacing): 0=Uninterlaced, 1=Interlaced
