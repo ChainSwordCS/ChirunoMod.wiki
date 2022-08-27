@@ -38,6 +38,7 @@ P (Interlacing Parity): 0=Even, 1=Odd
 0x03: Screen (values: (0x01 & top) | (0x02 & bottom)) (essentially, 1 for top, 2 for bottom, 3 for both, and 0 for neither I guess)
 0x04: Image format (values: 0x00 = JPEG, 0x01 = TGA)
 ```
+Other packet types do not yet have defined subtypes. They should be sent with a subtype value of 0 for now.
 
 Init/Disconnect packets are always expected to be length 0, but other lengths should not be an error.
 
