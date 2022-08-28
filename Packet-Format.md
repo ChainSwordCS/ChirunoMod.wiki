@@ -30,7 +30,7 @@ F (Color Format): From HzMod (need to document in more detail)
 J (JPEG/TGA): 0=JPEG, 1=TGA
 S (Screen): 0=Top, 1=Bottom
 I (Interlacing): 0=Uninterlaced, 1=Interlaced
-P (Interlacing Parity): 0=Even, 1=Odd
+P (Interlacing Parity): 0=Even, 1=Odd (lines starting at 1)
 ```
 * Settings:
 ```
