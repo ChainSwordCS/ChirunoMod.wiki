@@ -1,4 +1,4 @@
-We're working on developing a new packet format. It's similar to HzMod's, but arranged in a more intentional way that should be more extendible and easier to parse. VERY WIP SPEC:
+We're working on developing a new packet format. It's similar to HzMod's, but arranged in a more intentional way that should be more extendible and easier to parse. **WIP SPEC**:
 
 Packet bytes:
 ```
