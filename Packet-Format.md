@@ -2,12 +2,12 @@ We're working on developing a new packet format. It's similar to HzMod's, but ar
 
 Packet bytes:
 ```
-┌───┬───┬───┬───┬───┬───┬──
-│ T │ S │ L │ L │ L │ D │...
-└───┴───┴───┴───┴───┴───┴──
+┌───┬───┬───┬───┬───┬───┬───┬──
+│ T │ S │ L │ L │ L │ L │ D │...
+└───┴───┴───┴───┴───┴───┴───┴──
 T: Packet type
 S: Packet sub-type
-L: Length (3 bytes, LE)
+L: Length (4 bytes, LE)
 D: Data ($Length bytes)
 ```
 
