@@ -41,8 +41,9 @@ P (Interlacing Parity): 0=Even, 1=Odd (lines starting at 1)
 ```
 * Debug:
 ```
-0x01: ASCII-encoded text
-0x02: Raw binary data (displayed as hex in Chokistream)
+0x01: Raw binary data (displayed as hex in Chokistream)
+0x02: ASCII-encoded text
+0x03: UTF-8-encoded text
 ```
 Other packet types do not yet have defined subtypes. They should be sent with a subtype value of 0 for now.
 
