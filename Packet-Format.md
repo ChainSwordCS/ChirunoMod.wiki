@@ -2,11 +2,11 @@ We're working on developing a new packet format. It's similar to HzMod's, but ar
 
 Packet bytes:
 ```
-┌───┬───┬───┬───┬───┬───┬───┬──
-│ T │ S │ L │ L │ L │ L │ D │...
-└───┴───┴───┴───┴───┴───┴───┴──
+┌───┬───┬───┬───┬───┬───┬───┬───┬───┬──
+│ T │ A │ B │ C │ L │ L │ L │ L │ D │...
+└───┴───┴───┴───┴───┴───┴───┴───┴───┴──
 T: Packet type
-S: Packet sub-type
+A, B, C: Packet sub-types
 L: Length (4 bytes, LE)
 D: Data ($Length bytes)
 ```
@@ -20,7 +20,7 @@ Packet types:
 0xFF: Debug
 ```
 
-Packet sub-types:
+Packet sub-type A:
 * Image:
 ```
 ┌───┬───┬───┬───┬───┬───┬───┬───┐
@@ -45,7 +45,21 @@ P (Interlacing Parity): 0=Even, 1=Odd (lines starting at 1)
 0x02: ASCII-encoded text
 0x03: UTF-8-encoded text
 ```
-Other packet types do not yet have defined subtypes. They should be sent with a subtype value of 0 for now.
+Other packet types do not yet have defined subtype As. They should be sent with a subtype value of 0 for now.
+
+Packet subtype B:
+* Image:
+```
+┌───┬───┬───┬───┬───┬───┬───┬───┐
+│ 0 │ 0 │ 0 │ 0 │ I │ F │ F │ F │
+└───┴───┴───┴───┴───┴───┴───┴───┘
+I (Fractional indicator): 1 for fractional screen, 0 for full screen
+F (Fraction): 0-7, which 8th of the screen is it (0 is left-most, 7 is right-most)
+```
+
+Other packet types do not yet have defined subtype As. They should be sent with a subtype value of 0 for now.
+
+Subtype C is currently unused.
 
 Init/Disconnect packets are always expected to be length 0, but other lengths should not be an error.
 
