@@ -57,7 +57,7 @@ I (Fractional indicator): 1 for fractional screen, 0 for full screen
 F (Fraction): 0-7, which 8th of the screen is it (0 is left-most, 7 is right-most)
 ```
 
-Other packet types do not yet have defined subtype As. They should be sent with a subtype value of 0 for now.
+Other packet types do not yet have defined subtype Bs. They should be sent with a subtype value of 0 for now.
 
 Subtype C is currently unused.
 
