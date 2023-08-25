@@ -110,7 +110,7 @@ In the following table, an "ID" is a byte which is a possible value for Sub-type
 | 03 | Screen Selection | $01 = top-only <br> $02 = bottom-only <br> $03 = both screens | |
 | 04 | Image Format | $00 = JPEG <br> $01 = TGA | |
 
-Notes
+**Notes**
 * ChirunoMod generally expects to receive Settings packets at startup, but otherwise will use default settings which are stable and somewhat sensible.
 * ChirunoMod settings are not saved anywhere on the 3DS upon shutdown.
 * Any extra data should be handled but will be ignored.
