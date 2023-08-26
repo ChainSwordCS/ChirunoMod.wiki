@@ -109,6 +109,7 @@ In the following table, an "ID" is a byte which is a possible value for Sub-type
 | 02 | CPU Cap | N/A | Function not yet implemented. |
 | 03 | Screen Selection | $01 = top-only <br> $02 = bottom-only <br> $03 = both screens | |
 | 04 | Image Format | $00 = JPEG <br> $01 = TGA | |
+| 05 | Interlaced mode | $00 = off<br> $01 = on | ignored in some cases for stability |
 
 **Notes**
 * ChirunoMod generally expects to receive Settings packets at startup, but otherwise will use default settings which are stable and somewhat sensible.
